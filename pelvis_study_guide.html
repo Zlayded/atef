@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pelvis I & II – High-Yield Study Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; min-height: 100vh; }
+
+  header { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 24px 32px; border-bottom: 2px solid #38bdf8; }
+  header h1 { font-size: 1.7rem; color: #38bdf8; font-weight: 700; }
+  header p { color: #94a3b8; font-size: 0.88rem; margin-top: 4px; }
+
+  .tabs { display: flex; gap: 6px; padding: 14px 20px; background: #0a0f1a; flex-wrap: wrap; border-bottom: 1px solid #1e293b; }
+  .tab { padding: 8px 15px; border-radius: 8px; cursor: pointer; font-size: 0.83rem; font-weight: 600; border: 1.5px solid #334155; color: #94a3b8; transition: all 0.2s; background: #1e293b; white-space: nowrap; }
+  .tab:hover { border-color: #38bdf8; color: #38bdf8; }
+  .tab.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+  .content { display: none; padding: 24px; max-width: 1100px; margin: 0 auto; }
+  .content.active { display: block; }
+
+  h2 { font-size: 1.25rem; color: #38bdf8; margin-bottom: 16px; border-left: 4px solid #38bdf8; padding-left: 12px; }
+  h3 { font-size: 1rem; color: #fbbf24; margin: 18px 0 8px; font-weight: 700; }
+  h4 { font-size: 0.88rem; color: #a78bfa; margin: 12px 0 6px; font-weight: 700; }
+
+  .card { background: #1e293b; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; border: 1px solid #334155; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  @media(max-width:680px){ .grid2,.grid3{ grid-template-columns:1fr; } }
+
+  p, li { font-size: 0.87rem; line-height: 1.75; color: #cbd5e1; }
+  ul { padding-left: 18px; }
+  li { margin-bottom: 3px; }
+  b { color: #fbbf24; }
+  .sky { color: #38bdf8; }
+  .red { color: #f87171; }
+  .green { color: #4ade80; }
+  .purple { color: #c084fc; }
+  .orange { color: #fb923c; }
+
+  .alert { background: #1a0a0a; border: 1.5px solid #f87171; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .alert-title { color: #f87171; font-weight: 700; font-size: 0.84rem; margin-bottom: 4px; }
+  .tip { background: #0c1f30; border: 1.5px solid #38bdf8; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .tip-title { color: #38bdf8; font-weight: 700; font-size: 0.84rem; margin-bottom: 4px; }
+  .mnemonic { background: #0d2010; border: 1.5px solid #4ade80; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .mnemonic-title { color: #4ade80; font-weight: 700; font-size: 0.84rem; margin-bottom: 4px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 10px 0; }
+  th { background: #1e3a5f; color: #7dd3fc; padding: 9px 12px; text-align: left; font-size: 0.84rem; }
+  td { padding: 8px 12px; border-bottom: 1px solid #1e293b; color: #cbd5e1; vertical-align: top; }
+  tr:nth-child(even) td { background: #162032; }
+  tr:hover td { background: #1e3a5f44; }
+
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:700; margin-left:6px; vertical-align:middle; }
+  .badge-red { background:#7f1d1d; color:#fca5a5; }
+  .badge-blue { background:#1e3a5f; color:#7dd3fc; }
+  .badge-green { background:#14432a; color:#6ee7b7; }
+
+  /* Foramina visual */
+  .foramen-box { border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; border: 1.5px solid; }
+  .foramen-greater { border-color: #f97316; background: #1c1208; }
+  .foramen-lesser { border-color: #a78bfa; background: #130d20; }
+  .foramen-obturator { border-color: #34d399; background: #081a12; }
+  .foramen-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; }
+
+  /* Muscles table visual */
+  .muscle-row { display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start; }
+  .muscle-num { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+
+  /* Quiz */
+  .quiz-q { background: #1e293b; border-radius: 10px; padding: 18px; margin-bottom: 16px; border: 1px solid #334155; }
+  .quiz-q p { color: #f1f5f9; font-weight: 600; font-size: 0.9rem; margin-bottom: 12px; }
+  .quiz-opt { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt button { background: #0f172a; border: 1.5px solid #334155; color: #cbd5e1; padding: 9px 14px; border-radius: 8px; cursor: pointer; text-align: left; font-size: 0.84rem; transition: all 0.2s; }
+  .quiz-opt button:hover:not(:disabled) { border-color: #38bdf8; color: #38bdf8; }
+  .quiz-opt button.correct { background: #14432a; border-color: #4ade80; color: #4ade80; }
+  .quiz-opt button.wrong { background: #7f1d1d; border-color: #f87171; color: #f87171; }
+  .quiz-explanation { display: none; margin-top: 10px; padding: 10px 14px; background: #0f172a; border-radius: 8px; border-left: 3px solid #38bdf8; font-size: 0.83rem; color: #94a3b8; line-height: 1.6; }
+  .quiz-explanation.show { display: block; }
+  .score-box { background: #1e293b; border-radius: 10px; padding: 18px; text-align: center; margin-bottom: 20px; border: 1px solid #334155; }
+  .score-box span { font-size: 2.2rem; font-weight: 700; color: #38bdf8; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🦴 Pelvis I & II – High-Yield Study Guide</h1>
+  <p>Dr. Muhammad Faisal Ikram · ERP 122 · Bones, Joints, Ligaments, Pelvic Floor & Foramina</p>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('bones')">🦴 Bones & Landmarks</div>
+  <div class="tab" onclick="showTab('joints')">🔗 Joints & Ligaments</div>
+  <div class="tab" onclick="showTab('inlet')">📐 Inlet, Outlet & Sex Diff.</div>
+  <div class="tab" onclick="showTab('floor')">💪 Pelvic Floor</div>
+  <div class="tab" onclick="showTab('foramina')">🕳️ Foramina & Vessels</div>
+  <div class="tab" onclick="showTab('clinical')">⚠️ Clinical</div>
+  <div class="tab" onclick="showTab('quiz')">🧠 Quiz</div>
+</div>
+
+<!-- ===== BONES ===== -->
+<div id="bones" class="content active">
+  <h2>Pelvic Girdle – Bones & Landmarks</h2>
+
+  <div class="card">
+    <h3>What Makes the Pelvis?</h3>
+    <p>The pelvis = <b>2 hip bones (os coxae)</b> + <b>sacrum</b> + <b>coccyx</b></p>
+    <p style="margin-top:6px">Each hip bone = <b>Ilium</b> + <b>Ischium</b> + <b>Pubis</b> (fused at <b>acetabulum</b>)</p>
+    <div class="tip" style="margin-top:10px">
+      <div class="tip-title">💡 Functions of the Pelvis</div>
+      <ul>
+        <li><b>Structural support & weight transmission</b> (torso → lower limbs)</li>
+        <li><b>Locomotion</b> and muscle attachment</li>
+        <li><b>Protection</b> of pelvic viscera (bladder, rectum, reproductive organs)</li>
+        <li><b>Birth canal</b> in females</li>
+        <li>Source for <b>bone marrow and graft</b> material</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Hip Bone (Os Coxae) – Key Landmarks</h3>
+  <div class="grid3">
+    <div class="card">
+      <h4 class="orange">Ilium</h4>
+      <ul>
+        <li><b>Iliac crest</b> – L4 level; palpable</li>
+        <li><b>ASIS</b> – Anterior Superior Iliac Spine</li>
+        <li><b>AIIS</b> – Anterior Inferior Iliac Spine</li>
+        <li><b>PSIS</b> – Posterior Superior Iliac Spine</li>
+        <li><b>PIIS</b> – Posterior Inferior Iliac Spine</li>
+        <li>Arcuate line (contributes to pelvic brim)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 class="orange">Ischium</h4>
+      <ul>
+        <li><b>Ischial tuberosity</b> – "sit bone"; palpable</li>
+        <li><b>Ischial spine</b> – separates greater & lesser sciatic notches; landmark for pudendal nerve block</li>
+        <li>Ischiopubic ramus</li>
+        <li>Lesser sciatic notch</li>
+        <li>Greater sciatic notch</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 class="orange">Pubis</h4>
+      <ul>
+        <li><b>Pubic tubercle</b> – palpable; medial attachment of inguinal ligament</li>
+        <li>Pecten pubis (pectineal line)</li>
+        <li>Superior & inferior pubic rami</li>
+        <li>Pubic symphysis (midline joint)</li>
+        <li>Subpubic angle</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mnemonic">
+    <div class="mnemonic-title">🧠 Palpable Landmarks (Clinically Important)</div>
+    <ul>
+      <li><b>Iliac crest</b> → level of <b>L4</b> vertebra (lumbar puncture landmark)</li>
+      <li><b>ASIS</b> → attachment of inguinal ligament (laterally) + sartorius</li>
+      <li><b>PSIS</b> → dimple of Venus; level of S2 (epidural landmark)</li>
+      <li><b>Pubic tubercle</b> → medial attachment of inguinal ligament; hernia landmark</li>
+      <li><b>Ischial tuberosity</b> → "We sit on this" — weight bearing in seated position</li>
+    </ul>
+  </div>
+
+  <h3>Sacrum – Key Landmarks</h3>
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <ul>
+          <li><b>Sacral promontory</b> – anterior projecting edge of S1; key radiology landmark; part of pelvic brim</li>
+          <li><b>Ala (wing)</b> – lateral part of sacrum</li>
+          <li><b>Sacral foramina</b> – anterior (4 pairs) for ventral rami; posterior for dorsal rami</li>
+          <li><b>Spinous processes</b> (posterior surface)</li>
+          <li>Sacral hiatus – caudal epidural injection site</li>
+        </ul>
+      </div>
+      <div>
+        <div class="tip">
+          <div class="tip-title">💡 Sacral Promontory</div>
+          <b>Key obstetric landmark</b> — measured during pelvimetry. Diagonal conjugate = pubic symphysis lower border to sacral promontory (~12.5 cm in females). Inlet AP diameter = true conjugate (~11 cm).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Ossification Timeline</h3>
+  <div class="card">
+    <table>
+      <tr><th>Stage</th><th>Age</th><th>Key Event</th></tr>
+      <tr><td><b>Prenatal</b></td><td>2nd–5th month</td><td>Primary ossification centres appear in all 3 bones</td></tr>
+      <tr><td><b>Infancy/Childhood</b></td><td>0–12 years</td><td>3 bones connected by <b>triradiate cartilage</b> (allows growth); acetabulum forms here</td></tr>
+      <tr><td><b>Adolescence</b></td><td>12–16 years</td><td>All 3 bones fuse into single hip bone; secondary centres on iliac crest, ischial tuberosity etc.</td></tr>
+      <tr><td><b>Young Adulthood</b></td><td>20–25 years</td><td>All secondary ossification centres fused — skeletal maturity</td></tr>
+    </table>
+    <div class="tip" style="margin-top:10px">
+      <div class="tip-title">💡 Clinical: Triradiate Cartilage</div>
+      Triradiate cartilage is the Y-shaped growth plate at the acetabulum. Injury here in children can cause acetabular dysplasia. Closes ~16 years — used in forensic age estimation.
+    </div>
+  </div>
+</div>
+
+<!-- ===== JOINTS ===== -->
+<div id="joints" class="content">
+  <h2>Joints & Ligaments of the Pelvis</h2>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Sacroiliac Joint (SIJ)</h3>
+      <ul>
+        <li>Type: <b>Synovial</b> (auricular surface of sacrum + ilium)</li>
+        <li>Strongest joint in the body — transmits entire body weight</li>
+        <li>Very limited movement (small rotation/tilting)</li>
+        <li>Reinforced by <b>anterior & posterior sacroiliac ligaments</b></li>
+        <li>Also supported by <b>iliolumbar ligament</b> (L4–5 transverse processes → iliac crest)</li>
+      </ul>
+      <div class="alert" style="margin-top:10px">
+        <div class="alert-title">⚠️ SIJ Dysfunction</div>
+        Common cause of low back/buttock pain; may mimic lumbar disc herniation. FABER test (Flexion ABduction External Rotation) stresses the SIJ.
+      </div>
+    </div>
+    <div class="card">
+      <h3>Pubic Symphysis</h3>
+      <ul>
+        <li>Type: <b>Secondary cartilaginous (fibrocartilaginous)</b></li>
+        <li>Fibrocartilaginous disc between 2 pubic bones</li>
+        <li>Ligaments in all directions: superior pubic, arcuate (inferior), anterior, posterior</li>
+        <li>Normally very little movement</li>
+      </ul>
+      <div class="tip" style="margin-top:10px">
+        <div class="tip-title">💡 Relaxin – The Pregnancy Hormone</div>
+        <ul>
+          <li>Acts via <b>RXFP1</b> receptors</li>
+          <li><b>Decreases</b> collagen formation</li>
+          <li><b>Increases</b> collagen breakdown</li>
+          <li><b>Increases</b> water & glycosaminoglycan content → ligament laxity</li>
+          <li>Targets: pubic symphysis, SIJ, uterus, cervix</li>
+          <li>Enables pelvic widening for childbirth</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Key Ligaments</h3>
+  <div class="card">
+    <table>
+      <tr><th>Ligament</th><th>Attachments</th><th>Clinical Importance</th></tr>
+      <tr><td><b class="orange">Sacroiliac</b></td><td>Sacrum ↔ ilium (anterior & posterior)</td><td>Strongest; stabilizes SIJ; weight transmission</td></tr>
+      <tr><td><b class="orange">Iliolumbar</b></td><td>L4–L5 transverse processes → iliac crest</td><td>Stabilizes lumbar-pelvic junction; injured in L5 fractures</td></tr>
+      <tr><td><b class="orange">Sacrospinous</b></td><td>Lateral sacrum/coccyx → <b>ischial spine</b></td><td>Converts greater sciatic notch into <b>greater sciatic foramen</b>; pudendal nerve landmark</td></tr>
+      <tr><td><b class="orange">Sacrotuberous</b></td><td>Posterior sacrum/coccyx → <b>ischial tuberosity</b></td><td>Converts lesser sciatic notch into <b>lesser sciatic foramen</b>; resists sacral rotation</td></tr>
+      <tr><td><b class="orange">Obturator membrane</b></td><td>Covers obturator foramen except superolateral gap (obturator canal)</td><td>Obturator vessels and nerve pass through obturator canal</td></tr>
+    </table>
+    <div class="mnemonic" style="margin-top:10px">
+      <div class="mnemonic-title">🧠 Sacrospinous vs Sacrotuberous</div>
+      <b>Sacrospinous</b> → to the ischial <b>SPINE</b> (S-pino = Spine)<br>
+      <b>Sacrotuberous</b> → to the ischial <b>TUBEROSITY</b> (Tuber = Tuberosity)<br>
+      Together they convert the greater and lesser sciatic notches into foramina.
+    </div>
+  </div>
+</div>
+
+<!-- ===== INLET OUTLET ===== -->
+<div id="inlet" class="content">
+  <h2>Pelvic Inlet, Outlet & True vs False Pelvis</h2>
+
+  <h3>True vs False (Greater vs Lesser) Pelvis</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4 class="orange">False (Greater) Pelvis</h4>
+      <ul>
+        <li>Above the pelvic brim</li>
+        <li>Bounded by iliac fossae laterally</li>
+        <li>Contains lower abdominal viscera (sigmoid colon, ileum)</li>
+        <li>Clinically less important obstetricaly</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 class="orange">True (Lesser) Pelvis</h4>
+      <ul>
+        <li>Below the pelvic brim (inlet)</li>
+        <li>Contains pelvic viscera: bladder, rectum, uterus/prostate</li>
+        <li>Forms the <b>birth canal</b></li>
+        <li>Bounded by pelvic floor (levator ani) inferiorly</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Pelvic Inlet (Brim)</h3>
+  <div class="card">
+    <p>Boundary (going around):</p>
+    <ul>
+      <li><b>Posteriorly:</b> Sacral promontory</li>
+      <li><b>Laterally:</b> Ala of sacrum → arcuate line of ilium → pecten pubis</li>
+      <li><b>Anteriorly:</b> Pubic symphysis (upper border)</li>
+    </ul>
+    <div class="tip" style="margin-top:10px">
+      <div class="tip-title">💡 Mnemonic – Pelvic Brim</div>
+      <b>S</b>acral promontory → <b>A</b>la → <b>A</b>rcuate line → <b>P</b>ecten pubis → <b>P</b>ubic symphysis = "<b>SAAPP</b>"
+    </div>
+  </div>
+
+  <h3>Pelvic Outlet</h3>
+  <div class="card">
+    <p>Boundary (diamond-shaped):</p>
+    <ul>
+      <li><b>Anteriorly:</b> Ischiopubic rami (pubic arch)</li>
+      <li><b>Laterally:</b> Ischial tuberosities + sacrotuberous ligaments</li>
+      <li><b>Posteriorly:</b> Ischial spines + coccyx</li>
+    </ul>
+  </div>
+
+  <h3>Male vs Female Pelvis <span class="badge badge-red">HIGH YIELD</span></h3>
+  <div class="card">
+    <table>
+      <tr><th>Feature</th><th>♂ Male</th><th>♀ Female</th></tr>
+      <tr><td><b>Inlet shape</b></td><td>Heart-shaped (narrow AP)</td><td><b>Oval</b> (wider AP)</td></tr>
+      <tr><td><b>Outlet</b></td><td>Narrower</td><td><b>Wider</b></td></tr>
+      <tr><td><b>Ischial spines & tuberosities</b></td><td>Inverted (project inward)</td><td><b>Everted</b> (project outward)</td></tr>
+      <tr><td><b>Subpubic angle</b></td><td>Narrow (&lt;70°)</td><td><b>Wide (&gt;80–90°)</b></td></tr>
+      <tr><td><b>Weight</b></td><td>Heavier, thicker</td><td>Lighter, thinner</td></tr>
+      <tr><td><b>Overall shape</b></td><td>Conical (funnel-shaped)</td><td><b>Cylindrical</b></td></tr>
+      <tr><td><b>Sacrum</b></td><td>Narrow, more curved</td><td>Wider, flatter</td></tr>
+      <tr><td><b>Acetabulum</b></td><td>Larger, faces laterally</td><td>Smaller, faces anterolaterally</td></tr>
+    </table>
+    <div class="mnemonic" style="margin-top:10px">
+      <div class="mnemonic-title">🧠 Remember Female = WIDE for birth</div>
+      <b>O</b>val inlet · <b>W</b>ider outlet · <b>E</b>verted ischial spines · <b>W</b>ide subpubic angle · <b>C</b>ylindrical space = "<b>OWEEWC</b>" → Female pelvis is all about creating space for baby!
+    </div>
+  </div>
+</div>
+
+<!-- ===== PELVIC FLOOR ===== -->
+<div id="floor" class="content">
+  <h2>Pelvic Floor (Pelvic Diaphragm)</h2>
+
+  <div class="card">
+    <h3>Overview</h3>
+    <p>The pelvic floor = <b>pelvic diaphragm</b> = a muscular hammock closing the pelvic outlet inferiorly. It consists of the <b>levator ani</b> + <b>coccygeus</b> muscles, covered by superior and inferior fascia.</p>
+  </div>
+
+  <h3>Muscles of the Pelvic Floor</h3>
+  <div class="card">
+    <table>
+      <tr><th>#</th><th>Muscle</th><th>Origin → Insertion</th><th>Nerve</th><th>Key Function</th></tr>
+      <tr>
+        <td><b class="sky">1</b></td>
+        <td><b>Puborectalis</b></td>
+        <td>Pubic body → forms sling around anorectal junction</td>
+        <td>S3–S4 (levator ani nerve) + pudendal</td>
+        <td>Maintains anorectal angle (~90°); <b>most important for fecal continence</b></td>
+      </tr>
+      <tr>
+        <td><b class="sky">2</b></td>
+        <td><b>Pubococcygeus</b></td>
+        <td>Pubic body → coccyx / anococcygeal raphe</td>
+        <td>S3–S4 + pudendal</td>
+        <td>Supports pelvic organs; elevates pelvic floor</td>
+      </tr>
+      <tr>
+        <td><b class="sky">3</b></td>
+        <td><b>Iliococcygeus</b></td>
+        <td>Arcus tendineus → coccyx / anococcygeal raphe</td>
+        <td>S3–S4 + pudendal</td>
+        <td>Supports pelvic viscera; forms most of the levator plate</td>
+      </tr>
+      <tr>
+        <td><b class="sky">4</b></td>
+        <td><b>Coccygeus (Ischiococcygeus)</b></td>
+        <td>Ischial spine → sacrum/coccyx (lies on sacrospinous ligament)</td>
+        <td>S4–S5</td>
+        <td>Supports coccyx; flexes coccyx after defecation/delivery</td>
+      </tr>
+    </table>
+    <div class="tip" style="margin-top:10px">
+      <div class="tip-title">💡 Levator Ani = Muscles 1+2+3</div>
+      Puborectalis + Pubococcygeus + Iliococcygeus = <b>Levator Ani</b> (S3–S4, pudendal nerve). Coccygeus is separate. Together they form the <b>pelvic diaphragm</b>.
+    </div>
+  </div>
+
+  <h3>Pelvic Wall Muscles (NOT pelvic floor)</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>Piriformis</h4>
+      <ul>
+        <li>Lines <b>posterior pelvic wall</b></li>
+        <li>Exits through <b>greater sciatic foramen</b></li>
+        <li>Nerve: S1–S2</li>
+        <li>Action: lateral rotation + abduction of thigh</li>
+        <li>Divides greater sciatic foramen into <b>above</b> and <b>below piriformis</b> zones</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Obturator Internus</h4>
+      <ul>
+        <li>Lines <b>lateral pelvic wall</b></li>
+        <li>Exits through <b>lesser sciatic foramen</b></li>
+        <li>Nerve: nerve to obturator internus (L5, S1)</li>
+        <li>Action: lateral rotation of extended thigh</li>
+        <li>Covered by <b>obturator fascia</b> → provides arcus tendineus for levator ani</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Functions of the Pelvic Floor</h3>
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <ul>
+          <li><b>Support pelvic organs</b> — especially during raised intraabdominal pressure (coughing, sneezing, lifting)</li>
+          <li><b>Urinary continence</b> — sphincter urethrae / sphincter urethrovaginalis</li>
+          <li><b>Fecal continence</b> — puborectalis anorectal sling</li>
+          <li><b>Sexual function</b></li>
+          <li><b>Facilitates childbirth</b> — guides fetal head rotation</li>
+        </ul>
+      </div>
+      <div>
+        <div class="tip">
+          <div class="tip-title">💡 Anatomy of Delivery</div>
+          <b>Stage I:</b> Fetal head enters transversely (face lateral) → funnel-shaped pelvic floor guides head to face <b>posteriorly</b> + chin angles up<br><br>
+          <b>Stage II:</b> Puborectalis <b>relaxes and stretches</b> to several times its length → stretch receptors trigger <b>Ferguson reflex</b> (involuntary pushing)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Kegel Exercises</h3>
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <h4>Muscle Fiber Basis</h4>
+        <ul>
+          <li><b>Slow-twitch fibers: 70%</b> → tonic support (endurance)</li>
+          <li><b>Fast-twitch fibers: 30%</b> → quick reflexive contractions</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Two Types of Exercises</h4>
+        <ul>
+          <li><b>Endurance hold</b> (slow-twitch): contract as if preventing gas/urine for <b>10 seconds</b></li>
+          <li><b>The Knack</b> (fast-twitch): same contraction at <b>high frequency, 1 second</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mnemonic" style="margin-top:10px">
+      <div class="mnemonic-title">🧠 Key Rules for Kegel</div>
+      <ul>
+        <li>Always done after <b>full exhalation</b></li>
+        <li>All <b>accessory muscles must be relaxed</b> (no gluteal or abdominal squeezing)</li>
+        <li>Endurance = 10 sec hold · Knack = 1 sec rapid</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Pelvic Floor Dysfunction</h3>
+  <div class="card">
+    <table>
+      <tr><th>Type</th><th>Examples</th></tr>
+      <tr><td><b>Dysfunctions</b></td><td>Urinary incontinence, fecal incontinence, genitourinary prolapse, pelvic pain</td></tr>
+      <tr><td><b>Causes</b></td><td>Age, <b>multiple childbirths</b>, heavy exercise, chronic constipation, <b>prostatic surgery</b></td></tr>
+      <tr><td><b>Management</b></td><td>Surgical repair, pelvic floor exercises (Kegel), biofeedback, pessaries</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== FORAMINA & VESSELS ===== -->
+<div id="foramina" class="content">
+  <h2>Foramina, Neurovascular Structures & Pelvic Vessels</h2>
+
+  <h3>Pelvic Foramina – Contents <span class="badge badge-red">HIGH YIELD</span></h3>
+
+  <div class="foramen-box foramen-greater">
+    <div class="foramen-title" style="color:#f97316">🔶 Greater Sciatic Foramen</div>
+    <p style="margin-bottom:8px; font-size:0.83rem; color:#94a3b8">Formed by: greater sciatic notch + sacrospinous ligament + sacrotuberous ligament</p>
+    <div class="grid2">
+      <div>
+        <b style="color:#fbbf24">Above Piriformis (Zone 1):</b>
+        <ul>
+          <li>Superior gluteal artery & vein</li>
+          <li>Superior gluteal nerve (L4, L5, S1)</li>
+        </ul>
+      </div>
+      <div>
+        <b style="color:#fbbf24">Below Piriformis (Zone 2):</b>
+        <ul>
+          <li><b>Sciatic nerve</b> (L4–S3) + branches</li>
+          <li>Inferior gluteal artery & vein</li>
+          <li>Inferior gluteal nerve (L5, S1, S2)</li>
+          <li><b>Internal pudendal artery & vein</b></li>
+          <li>Pudendal nerve (S2, S3, S4)</li>
+          <li>Nerve to obturator internus</li>
+          <li>Nerve to quadratus femoris</li>
+          <li>Posterior cutaneous nerve of thigh</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foramen-box foramen-lesser">
+    <div class="foramen-title" style="color:#a78bfa">🔷 Lesser Sciatic Foramen (Zone 3)</div>
+    <p style="margin-bottom:8px; font-size:0.83rem; color:#94a3b8">Formed by: lesser sciatic notch + sacrospinous ligament + sacrotuberous ligament</p>
+    <ul>
+      <li><b>Internal pudendal artery, vein & nerve</b> (re-entering pelvis/perineum after going through greater foramen)</li>
+      <li>Nerve to obturator internus</li>
+      <li><b>Obturator internus tendon</b> (exiting pelvis)</li>
+    </ul>
+    <div class="tip" style="margin-top:8px">
+      <div class="tip-title">💡 Pudendal "Highway"</div>
+      Pudendal nerve exits through <b>greater sciatic foramen</b> (below piriformis) → wraps around ischial spine → re-enters perineum through <b>lesser sciatic foramen</b>. Ischial spine = landmark for pudendal nerve block.
+    </div>
+  </div>
+
+  <div class="foramen-box foramen-obturator">
+    <div class="foramen-title" style="color:#34d399">🟢 Obturator Canal (Zone 4)</div>
+    <p style="margin-bottom:8px; font-size:0.83rem; color:#94a3b8">Gap in obturator membrane, superolateral part of obturator foramen</p>
+    <ul>
+      <li><b>Obturator artery</b> (branch of internal iliac)</li>
+      <li><b>Obturator vein</b></li>
+      <li><b>Obturator nerve</b> (L2, L3, L4) → medial thigh sensation + adductors</li>
+    </ul>
+    <div class="alert" style="margin-top:8px">
+      <div class="alert-title">⚠️ Obturator Hernia</div>
+      Bowel can herniate through obturator canal (rare) → compresses obturator nerve → medial thigh pain (Howship-Romberg sign). More common in elderly thin females.
+    </div>
+  </div>
+
+  <div class="mnemonic" style="margin-top:16px">
+    <div class="mnemonic-title">🧠 Foramen Summary Mnemonic</div>
+    <p><b>GREATER sciatic foramen</b> = Everything passes <b>OUT</b> of pelvis except piriformis (which divides it)</p>
+    <p><b>LESSER sciatic foramen</b> = <b>Re-entry route</b> for pudendal vessels/nerve + obturator internus exits</p>
+    <p><b>OBTURATOR canal</b> = "<b>AON</b>" — Artery, vein (V replaces second A), Nerve</p>
+  </div>
+
+  <h3>Arterial Supply of the Pelvis</h3>
+  <div class="card">
+    <p>Main artery: <b>Internal iliac artery</b> (branch of common iliac at L5/S1 level)</p>
+    <div class="grid2" style="margin-top:10px">
+      <div>
+        <h4>Posterior Division (Somatic)</h4>
+        <ul>
+          <li>Superior gluteal artery (largest branch)</li>
+          <li>Iliolumbar artery</li>
+          <li>Lateral sacral artery</li>
+        </ul>
+        <div class="tip" style="margin-top:8px">
+          <div class="tip-title">💡 Superior Gluteal</div>
+          Passes between lumbosacral trunk and S1 → goes above piriformis through greater sciatic foramen
+        </div>
+      </div>
+      <div>
+        <h4>Anterior Division</h4>
+        <p><b>Somatic branches:</b></p>
+        <ul>
+          <li>Obturator artery</li>
+          <li>Inferior gluteal artery</li>
+          <li>Internal pudendal artery</li>
+        </ul>
+        <p style="margin-top:6px"><b>Visceral branches:</b></p>
+        <ul>
+          <li>Superior vesical artery (from umbilical)</li>
+          <li>Inferior vesical artery (vaginal in female)</li>
+          <li>Middle rectal artery</li>
+          <li>Uterine artery (female)</li>
+          <li>Vaginal artery (female)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Venous Drainage</h3>
+  <div class="card">
+    <ul>
+      <li>All pelvic veins → <b>internal iliac vein</b> → common iliac vein → IVC</li>
+      <li>Pelvic venous plexuses: vesical, prostatic, uterine, vaginal, rectal — all <b>communicate</b> with each other</li>
+      <li>Prostatic venous plexus communicates with <b>vertebral venous plexus</b> (route for prostate cancer bone mets)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== CLINICAL ===== -->
+<div id="clinical" class="content">
+  <h2>⚠️ High-Yield Clinical Pearls</h2>
+
+  <div class="grid2">
+    <div class="alert">
+      <div class="alert-title">Pudendal Nerve Block</div>
+      <ul>
+        <li>Landmark: <b>ischial spine</b></li>
+        <li>Needle guided transvaginally to lateral aspect of sacrospinous ligament (where nerve crosses ischial spine)</li>
+        <li>Anesthetizes perineal floor</li>
+        <li>Partial block only — perineum also innervated by ilioinguinal nerve + posterior femoral cutaneous nerve</li>
+        <li>Largely replaced by epidural/spinal blocks</li>
+      </ul>
+    </div>
+    <div class="alert">
+      <div class="alert-title">Caudal Epidural</div>
+      <ul>
+        <li>Injection through <b>sacral hiatus</b> (sacral canal)</li>
+        <li>Anesthetizes subperitoneal + somatic areas innervated by pudendal nerve</li>
+        <li>Popular for participatory childbirth</li>
+        <li>Must be administered BEFORE delivery (not possible with precipitous birth)</li>
+      </ul>
+    </div>
+    <div class="alert">
+      <div class="alert-title">Pelvic Fractures & Urethral Injury</div>
+      <ul>
+        <li>Pelvic fracture → may tear <b>membranous urethra</b> (least supported part)</li>
+        <li>Blood at urethral meatus + inability to void → urethral injury until proven otherwise</li>
+        <li>Do NOT catheterize blindly → urology consult first</li>
+      </ul>
+    </div>
+    <div class="alert">
+      <div class="alert-title">Piriformis Syndrome</div>
+      <ul>
+        <li>Piriformis spasm → compresses sciatic nerve (below piriformis)</li>
+        <li>Mimics lumbar disc herniation (sciatica)</li>
+        <li>Pain worse on sitting; piriformis stretch test positive</li>
+        <li>Treatment: physiotherapy, stretching, injection</li>
+      </ul>
+    </div>
+    <div class="alert">
+      <div class="alert-title">Ferguson Reflex</div>
+      <ul>
+        <li>Stretch receptors in pelvic floor (puborectalis) activated as fetal head descends</li>
+        <li>Triggers involuntary bearing-down reflex</li>
+        <li>Important in Stage II of labour</li>
+        <li>Neurohormonal: also involves oxytocin release</li>
+      </ul>
+    </div>
+    <div class="alert">
+      <div class="alert-title">Relaxin in Pregnancy</div>
+      <ul>
+        <li>Loosens pubic symphysis + SIJ via <b>RXFP1</b> receptors</li>
+        <li>Enables pelvic widening for fetal passage</li>
+        <li>Side effect: <b>symphysis pubis dysfunction (SPD)</b> — pubic pain in pregnancy</li>
+        <li>↑ risk of SIJ pain and instability in pregnancy</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Pelvic Floor Dysfunction Summary</h3>
+  <div class="card">
+    <table>
+      <tr><th>Condition</th><th>Structure Failed</th><th>Clinical Feature</th></tr>
+      <tr><td>Stress urinary incontinence</td><td>Sphincter urethrae / pelvic floor</td><td>Leaks urine on coughing/sneezing/laughing</td></tr>
+      <tr><td>Fecal incontinence</td><td>Puborectalis / anal sphincter</td><td>Loss of anorectal angle maintenance</td></tr>
+      <tr><td>Uterine prolapse</td><td>Levator ani + cardinal ligament</td><td>Uterus descends into vaginal canal</td></tr>
+      <tr><td>Cystocele</td><td>Anterior vaginal wall / pubocervical fascia</td><td>Bladder bulges into vagina</td></tr>
+      <tr><td>Rectocele</td><td>Posterior vaginal wall / rectovaginal fascia</td><td>Rectum bulges into vagina</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="quiz" class="content">
+  <h2>🧠 Self-Assessment Quiz – Pelvis I & II</h2>
+  <div class="score-box">Score: <span id="scoreDisplay">0 / 0</span></div>
+  <div id="quizContainer"></div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+const questions = [
+  {
+    q: "At what vertebral level does the iliac crest lie, and why is this clinically important?",
+    opts: ["L2 — used as a spinal anaesthesia landmark", "L4 — used as a lumbar puncture / epidural landmark", "L5 — used for sacroiliac joint injection", "S1 — used for caudal epidural injection"],
+    ans: 1,
+    exp: "The iliac crest is at the level of L4. A line drawn between the highest points of both iliac crests (Tuffier's line) identifies the L4–L5 interspace, which is used as a landmark for lumbar puncture and epidural anaesthesia."
+  },
+  {
+    q: "Which structure converts the greater sciatic notch into the greater sciatic foramen?",
+    opts: ["Sacrotuberous ligament only", "Sacrospinous ligament only", "Both sacrospinous AND sacrotuberous ligaments", "Obturator membrane"],
+    ans: 2,
+    exp: "Both the sacrospinous AND sacrotuberous ligaments together convert the greater sciatic notch into the greater sciatic foramen. Similarly, they convert the lesser sciatic notch into the lesser sciatic foramen."
+  },
+  {
+    q: "The pudendal nerve (S2,3,4) exits and re-enters the pelvis/perineum via which route?",
+    opts: ["Exits and enters through obturator canal", "Exits through greater sciatic foramen (below piriformis), wraps around ischial spine, re-enters through lesser sciatic foramen", "Exits through lesser sciatic foramen, re-enters through greater sciatic foramen", "Passes entirely through the obturator foramen"],
+    ans: 1,
+    exp: "The pudendal nerve exits the pelvis through the GREATER sciatic foramen (below piriformis), wraps around the ischial spine / sacrospinous ligament, and re-enters the perineum through the LESSER sciatic foramen. This is why the ischial spine is the landmark for a pudendal nerve block."
+  },
+  {
+    q: "Which muscle forms a sling around the anorectal junction and is most important for fecal continence?",
+    opts: ["Pubococcygeus", "Iliococcygeus", "Puborectalis", "Coccygeus"],
+    ans: 2,
+    exp: "PUBORECTALIS forms a U-shaped sling around the anorectal junction, maintaining the anorectal angle (~90°). When it relaxes during defecation, the angle straightens, allowing passage of stool. It is the most important muscle for fecal continence."
+  },
+  {
+    q: "A female patient has an oval-shaped pelvic inlet and wide subpubic angle. Which additional feature would you expect?",
+    opts: ["Inverted ischial tuberosities", "Conical pelvic space", "Everted ischial spines and tuberosities", "Narrower outlet than a male"],
+    ans: 2,
+    exp: "The female pelvis has EVERTED ischial spines and tuberosities (projecting outward), which widens the outlet. Combined with an oval inlet, wide subpubic angle (>80°), and cylindrical shape, the female pelvis is adapted for childbirth."
+  },
+  {
+    q: "What passes ABOVE piriformis through the greater sciatic foramen?",
+    opts: ["Sciatic nerve and inferior gluteal vessels", "Superior gluteal artery, vein and nerve", "Pudendal nerve and internal pudendal vessels", "Obturator nerve and vessels"],
+    ans: 1,
+    exp: "ABOVE piriformis: Superior gluteal artery, vein, and superior gluteal nerve (L4,L5,S1). BELOW piriformis: sciatic nerve, inferior gluteal vessels/nerve, internal pudendal vessels, pudendal nerve, and others."
+  },
+  {
+    q: "Relaxin acts via RXFP1 receptors during pregnancy. Which of the following correctly describes its effect?",
+    opts: ["Increases collagen synthesis and decreases water content", "Decreases collagen breakdown and increases ligament stiffness", "Decreases collagen formation AND increases collagen breakdown, increasing water/glycosaminoglycan", "Only acts on the cervix"],
+    ans: 2,
+    exp: "Relaxin: DECREASES collagen formation + INCREASES collagen breakdown + INCREASES water and glycosaminoglycan content → joint laxity. Targets: pubic symphysis, SIJ, uterus, and cervix. This allows pelvic widening for childbirth."
+  },
+  {
+    q: "At what age does the triradiate cartilage (at the acetabulum) fuse, and what is its clinical importance?",
+    opts: ["Fuses at 5 years; important for hip replacement timing", "Fuses at 12–16 years; injury can cause acetabular dysplasia + used for forensic age estimation", "Fuses at 20–25 years; important for bone grafting", "Fuses at 30 years; no clinical significance"],
+    ans: 1,
+    exp: "The triradiate cartilage (Y-shaped growth plate at the acetabulum) closes at approximately 12–16 years. Injury to it in children can lead to acetabular dysplasia. Its appearance/fusion status is also used in forensic age estimation."
+  },
+  {
+    q: "The Ferguson reflex occurs during Stage II of labour. What triggers it?",
+    opts: ["Oxytocin release from the posterior pituitary only", "Stretch receptors in the puborectalis as the fetal head descends", "Pressure on the sacral promontory", "Contraction of the coccygeus muscle"],
+    ans: 1,
+    exp: "During Stage II, the fetal head descends and STRETCHES the puborectalis. Stretch receptors in the pelvic floor are activated, triggering the Ferguson reflex — an involuntary bearing-down (pushing) reflex. This is also associated with a neurohormonal oxytocin surge."
+  },
+  {
+    q: "Which nerve and vessels pass through the OBTURATOR CANAL?",
+    opts: ["Pudendal nerve, internal pudendal artery and vein", "Sciatic nerve, inferior gluteal artery and vein", "Obturator nerve, artery and vein (L2,3,4)", "Superior gluteal nerve, artery and vein"],
+    ans: 2,
+    exp: "The OBTURATOR CANAL (a gap in the obturator membrane, superolateral) transmits the obturator nerve (L2,3,4), obturator artery, and obturator vein. The obturator nerve supplies the medial thigh adductors and medial thigh skin."
+  },
+  {
+    q: "During a Kegel exercise, which type of muscle fibers are targeted by the 'endurance hold' (10-second contraction)?",
+    opts: ["Fast-twitch (type II) fibers – 30% of pelvic floor", "Slow-twitch (type I) fibers – 70% of pelvic floor", "Only cardiac muscle fibers", "All fiber types equally"],
+    ans: 1,
+    exp: "The ENDURANCE HOLD (slow, sustained contraction for 10 seconds) targets SLOW-TWITCH (type I) fibers, which make up ~70% of pelvic floor muscle. The KNACK (fast, 1-second contraction) targets FAST-TWITCH (type II) fibers (~30%). Both should be done after full exhalation with accessory muscles relaxed."
+  },
+  {
+    q: "The sacroiliac joint is classified as which type of joint?",
+    opts: ["Primary cartilaginous (synchondrosis)", "Secondary cartilaginous (symphysis)", "Synovial joint", "Fibrous joint"],
+    ans: 2,
+    exp: "The SIJ is a SYNOVIAL joint (specifically a plane/gliding synovial joint). It has an auricular (ear-shaped) articular surface. The pubic symphysis, by contrast, is a SECONDARY CARTILAGINOUS (fibrocartilaginous) joint."
+  }
+];
+
+let score = 0, answered = 0;
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.innerHTML = `
+      <p>Q${i+1}. ${q.q}</p>
+      <div class="quiz-opt" id="opts${i}">
+        ${q.opts.map((o, j) => `<button onclick="answer(${i},${j},this)">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}
+      </div>
+      <div class="quiz-explanation" id="exp${i}">${q.exp}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function answer(qi, sel, btn) {
+  const optDiv = document.getElementById(`opts${qi}`);
+  if (optDiv.dataset.done) return;
+  optDiv.dataset.done = 'true';
+  answered++;
+  const buttons = optDiv.querySelectorAll('button');
+  buttons.forEach((b, j) => {
+    b.disabled = true;
+    if (j === questions[qi].ans) b.classList.add('correct');
+  });
+  if (sel === questions[qi].ans) { score++; btn.classList.add('correct'); }
+  else btn.classList.add('wrong');
+  document.getElementById(`exp${qi}`).classList.add('show');
+  document.getElementById('scoreDisplay').textContent = `${score} / ${answered}`;
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
